@@ -95,6 +95,20 @@ function containerType(url) {
   return /\.mp4(\?|&|$)/i.test(String(url || '')) ? 'mp4' : 'mkv';
 }
 
+function safeUrl(value) {
+  return String(value || '').replace(/ /g, '%20').replace(/\[/g, '%5B').replace(/\]/g, '%5D');
+}
+
+function serverRank(value) {
+  var text = String(value || '');
+  if (/10Gbps/i.test(text)) return 0;
+  if (/FSLv2/i.test(text)) return 1;
+  if (/FSL/i.test(text)) return 2;
+  if (/Pixel/i.test(text)) return 3;
+  if (/Download File/i.test(text)) return 4;
+  return 5;
+}
+
 function cleanTitle(value) {
   return stripTags(value)
     .replace(/\.(mkv|mp4|avi|webm|m4v)$/i, '')
@@ -337,7 +351,8 @@ function resultFromLink(link, release) {
   return {
     name: 'HDHub · ' + (link.server || 'HubCloud') + (quality !== 'HD' ? ' · ' + quality : ''),
     title: title,
-    url: link.url,
+    url: safeUrl(link.url),
+    server: link.server || 'HubCloud',
     quality: quality,
     size: size,
     provider: 'HDHub',
@@ -425,7 +440,8 @@ async function getStreams(tmdbId, mediaType, season, episode) {
       results.push({
         name: 'HDHub · ' + candidate.host + (candidate.quality ? ' · ' + qualityLabel(candidate.quality) : ''),
         title: 'HDHub · ' + candidate.host + ' · ' + candidate.label,
-        url: candidate.url,
+        url: safeUrl(candidate.url),
+        server: candidate.host,
         quality: qualityLabel(candidate.quality),
         size: candidate.size,
         provider: 'HDHub',
@@ -440,7 +456,9 @@ async function getStreams(tmdbId, mediaType, season, episode) {
       seen[item.url] = true;
       return true;
     });
-    results.sort(function (a, b) { return qualityRank(a.quality) - qualityRank(b.quality); });
+    results.sort(function (a, b) {
+      return qualityRank(a.quality) - qualityRank(b.quality) || serverRank(a.server) - serverRank(b.server);
+    });
     return results.slice(0, MAX_RESULTS);
   } catch (err) {
     console.error('hdhub error: ' + (err && err.message ? err.message : err));

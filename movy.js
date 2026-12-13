@@ -7,6 +7,7 @@
  * dropped (the host's 30 s OkHttp timeout applies; a 429 retries once immediately).
  */
 var API = 'https://api.wecollege.net';
+function safeUrl(value) { return String(value || '').replace(/ /g, '%20').replace(/\[/g, '%5B').replace(/\]/g, '%5D'); }
 var SHARDS = ['miami', 'boise', 'atlanta', 'phoenix'];
 var UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 var SITE_HEADERS = { Origin: 'https://www.movy.sx', Referer: 'https://www.movy.sx/' };
@@ -279,7 +280,7 @@ async function getStreams(tmdbId, mediaType, season, episode) {
       return {
         name: st.quality + ' · ' + st.type.toUpperCase(),
         title: 'Movy · ' + st.quality + ' · ' + st.shard,
-        url: st.url,
+        url: safeUrl(st.url),
         quality: st.quality,
         provider: 'Movy',
         type: st.type,

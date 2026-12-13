@@ -5,6 +5,7 @@
  * (MKV/MP4, multi-GB, multi-language audio) sorted by quality.
  */
 var API = 'https://downloads2.wing.st';
+function safeUrl(value) { return String(value || '').replace(/ /g, '%20').replace(/\[/g, '%5B').replace(/\]/g, '%5D'); }
 var UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
 function qualityLabel(q) {
@@ -79,7 +80,7 @@ async function getStreams(tmdbId, mediaType, season, episode) {
       out.push({
         name: q + (l.size ? ' · ' + l.size : ''),
         title: 'Wing · ' + (l.source || l.provider || '') + ' · ' + name,
-        url: l.url,
+        url: safeUrl(l.url),
         quality: q,
         size: l.size || '',
         language: langs.join(', '),
