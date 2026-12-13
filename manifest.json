@@ -1,0 +1,140 @@
+{
+  "name": "CinemaOS Sources (Fixed)",
+  "version": "1.1.5",
+  "description": "CinemaOS movie sources with HubCloud resolution, plus the current CinemaOS anime scrapers",
+  "author": "CinemaOS / Nuvio fixed",
+  "scrapers": [
+    {
+      "id": "cinemaos-movy",
+      "name": "CinemaOS \u00b7 Movy",
+      "description": "Movy (movy.sx) HLS / MP4 streams",
+      "version": "1.1.0",
+      "filename": "movy.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "cinemaos-hdhub",
+      "name": "CinemaOS \u00b7 HDHub",
+      "description": "HDHub direct links with HubCloud / HubDrive / VCloud resolution",
+      "version": "1.1.0",
+      "filename": "cinemaos-hdhub.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "cinemaos-wing",
+      "name": "CinemaOS \u00b7 Wing",
+      "description": "Wing direct download links (MKV/MP4, up to 4K)",
+      "version": "1.1.0",
+      "filename": "wing.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "cinemaos-moviebox",
+      "name": "CinemaOS \u00b7 MovieBox",
+      "description": "MovieBox streams (MP4 / DASH, multi-language)",
+      "version": "1.1.0",
+      "filename": "moviebox.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "cinemaos-megaplay",
+      "name": "CinemaOS \u00b7 MegaPlay",
+      "description": "MegaPlay anime HLS (SUB / DUB) for Kitsu, AniList, MAL and TMDB ids",
+      "version": "1.1.2",
+      "filename": "cinemaos-megaplay.js",
+      "supportedTypes": [
+        "movie",
+        "tv",
+        "series",
+        "anime"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "cinemaos-anikoto",
+      "name": "CinemaOS \u00b7 Anikoto",
+      "description": "Anikoto anime multi-server HLS (SUB / DUB / hard-sub)",
+      "version": "1.0.2",
+      "filename": "cinemaos-anikoto.js",
+      "supportedTypes": [
+        "movie",
+        "tv",
+        "series",
+        "anime"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "cinemaos-animeworld",
+      "name": "CinemaOS \u00b7 AnimeWorld",
+      "description": "AnimeWorld anime (Hindi / multi-audio)",
+      "version": "1.0.2",
+      "filename": "cinemaos-animeworld.js",
+      "supportedTypes": [
+        "movie",
+        "tv",
+        "series",
+        "anime"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "cinemaos-kickassanime",
+      "name": "CinemaOS \u00b7 KickAssAnime",
+      "description": "KickAssAnime HLS with soft subs",
+      "version": "1.0.2",
+      "filename": "cinemaos-kickassanime.js",
+      "supportedTypes": [
+        "movie",
+        "tv",
+        "series",
+        "anime"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "cinemaos-anizone",
+      "name": "CinemaOS \u00b7 AniZone",
+      "description": "AniZone anime HLS (multi-audio: Japanese / English / German)",
+      "version": "1.0.1",
+      "filename": "cinemaos-anizone.js",
+      "supportedTypes": [
+        "movie",
+        "tv",
+        "series",
+        "anime"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "cinemaos-reanime",
+      "name": "CinemaOS \u00b7 Reanime",
+      "description": "Reanime dual-audio MKV (Sub / Dub)",
+      "version": "1.0.1",
+      "filename": "cinemaos-reanime.js",
+      "supportedTypes": [
+        "movie",
+        "tv",
+        "series",
+        "anime"
+      ],
+      "enabled": true
+    }
+  ]
+}
