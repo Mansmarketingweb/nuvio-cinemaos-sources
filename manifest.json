@@ -1,6 +1,6 @@
 {
   "name": "CinemaOS Sources (Fixed)",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "description": "CinemaOS movie sources with HubCloud resolution, plus the current CinemaOS anime scrapers",
   "author": "CinemaOS / Nuvio fixed",
   "scrapers": [
@@ -8,7 +8,7 @@
       "id": "cinemaos-movy",
       "name": "CinemaOS \u00b7 Movy",
       "description": "Movy (movy.sx) HLS / MP4 streams",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "filename": "movy.js",
       "supportedTypes": [
         "movie",
@@ -20,7 +20,7 @@
       "id": "cinemaos-hdhub",
       "name": "CinemaOS \u00b7 HDHub",
       "description": "HDHub direct links with HubCloud / HubDrive / VCloud resolution",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "filename": "cinemaos-hdhub.js",
       "supportedTypes": [
         "movie",
@@ -32,7 +32,7 @@
       "id": "cinemaos-wing",
       "name": "CinemaOS \u00b7 Wing",
       "description": "Wing direct download links (MKV/MP4, up to 4K)",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "filename": "wing.js",
       "supportedTypes": [
         "movie",
@@ -44,7 +44,7 @@
       "id": "cinemaos-moviebox",
       "name": "CinemaOS \u00b7 MovieBox",
       "description": "MovieBox streams (MP4 / DASH, multi-language)",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "filename": "moviebox.js",
       "supportedTypes": [
         "movie",
